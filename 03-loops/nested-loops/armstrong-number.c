@@ -1,0 +1,32 @@
+#include <stdlib.h>
+// Print armstrong numbers in the given range 1 to n.
+#include <stdio.h>
+#include <math.h>
+int main(void) {
+    int start, end, sum, temp, count, digit;
+    printf("Enter the first digit:\n");
+    if (scanf("%d", &start) != 1)
+        exit(EXIT_FAILURE);
+    printf("Enter the last digit:\n");
+    if (scanf("%d", &end) != 1)
+        exit(EXIT_FAILURE);
+    printf("Armstrong number from %d to %d are:\n", start, end);
+    for (int num = start; num <= end; num++) {
+        temp = num;
+        count = 0;
+        sum = 0;
+        while (temp != 0) {
+            count++;
+            temp = temp / 10;
+        }
+        temp = num;
+        while (temp != 0) {
+            digit = temp % 10;
+            sum = sum + pow(digit, count);
+            temp = temp / 10;
+        }
+        if (sum == num) {
+            printf("%d\n", num);
+        }
+    }
+}
